@@ -203,7 +203,7 @@ footer{padding-bottom:40px;font-size:13px;color:var(--mute)}
 .fr-up{container:up/inline-size}
 .strip{display:grid;gap:32px}
 @container up (min-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.ui:nth-child(2n)::before{content:"";position:absolute;top:0;bottom:0;left:-16px;border-left:1px solid var(--line)}.ui:nth-child(n+3)::after{content:"";position:absolute;top:-16px;left:0;right:0;border-top:1px solid var(--line)}.ui:nth-child(2n+1):nth-child(n+3)::after{right:-16px}}
-@container up (max-width:599px){.strip{grid-auto-flow:column;grid-auto-columns:minmax(240px,80%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-16px;padding:0 16px 8px 0;scrollbar-width:thin}.ui{scroll-snap-align:start;padding:12px 0 0;border-top:1px solid var(--line)}}
+@container up (max-width:599px){.strip{grid-auto-flow:column;grid-auto-columns:minmax(240px,80%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 0 -4px;padding:0 16px 8px 4px;scroll-padding-inline-start:4px;scrollbar-width:thin}.ui{scroll-snap-align:start;padding:12px 0 0;border-top:1px solid var(--line)}}
 .ui{position:relative}
 .ud{font-size:14px;font-weight:700;color:var(--ink)}
 .ud span,.ugd span{font-weight:400;color:var(--mute)}
@@ -590,6 +590,8 @@ window.addEventListener('hashchange', () => { load(); st.lim = 60; st.oth = fals
 const srcs = {}; D.n.forEach(n => srcs[n.s] = (srcs[n.s] || 0) + 1);
 $('#foot').textContent = 'Tin được tóm tắt từ: ' + Object.entries(srcs).sort((a, b) => b[1] - a[1]).map(([s, c]) => s + ' (' + c + ')').join(', ') + '. Bấm tiêu đề để đọc bài gốc. Phần tác động, cơ hội, rủi ro là nhận định tổng hợp, cần đối chiếu bài gốc trước khi trích dẫn.';
 $('#front').innerHTML = buildFront();
+// Dải "Sắp có hiệu lực" trên màn hẹp: khi đi bằng phím Tab, cuộn mục đang chọn vào hẳn khung để thấy đủ viền
+$('#front').addEventListener('focusin', e => { const u = e.target.closest('.strip .ui'); if (u && e.target.matches(':focus-visible')) u.scrollIntoView({block: 'nearest', inline: 'start'}); });
 load(); fillSelects(); renderCtx(); render();
 booted = true;
 }
